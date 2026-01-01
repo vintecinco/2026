@@ -3,12 +3,14 @@ package main
 import "fmt"
 
 func main() {
-	x := doDefer()
-	println(x)
+	doDefer()
 }
 
-func doDefer() int {
-	defer fmt.Println("world")
-	defer fmt.Println("hello")
-	return 0
+func doDefer() {
+	x := 10
+	defer func(y int) {
+		fmt.Println("Deferred:", y)
+	}(x)
+	x = 20
+	fmt.Println("Main:", x)
 }

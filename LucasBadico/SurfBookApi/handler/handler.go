@@ -2,10 +2,17 @@ package handler
 
 import "net/http"
 
-func HandlerHello(w http.ResponseWriter, r *http.Request) {
+type Handler struct {
+}
+
+func New() *Handler {
+	return &Handler{}
+}
+
+func (h *Handler) Hello(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Olá"))
 }
 
-func HandlerPing(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) Ping(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Pong"))
 }

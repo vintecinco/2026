@@ -12,9 +12,11 @@ func main() {
 	log.Println("Create a webserver")
 	r := mux.NewRouter()
 
-	r.HandleFunc("Hello", handler.HandlerHello).Methods("GET")
+	h := handler.New()
 
-	r.HandleFunc("ping", handler.HandlerPing).Methods("POST")
+	r.HandleFunc("Hello", h.Hello).Methods("GET")
+
+	r.HandleFunc("ping", h.Ping).Methods("POST")
 
 	log.Println("Servidor rodando em :8080")
 	http.ListenAndServe(":8080", r)

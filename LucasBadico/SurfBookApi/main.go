@@ -5,19 +5,16 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
+	"github.com/vintecinco/2026/handler"
 )
 
 func main() {
 	log.Println("Create a webserver")
 	r := mux.NewRouter()
 
-	r.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("World"))
-	}).Methods("GET")
+	r.HandleFunc("Hello", handler.HandlerHello).Methods("GET")
 
-	r.HandleFunc("/ping", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Pong"))
-	}).Methods("POST")
+	r.HandleFunc("ping", handler.HandlerPing).Methods("POST")
 
 	log.Println("Servidor rodando em :8080")
 	http.ListenAndServe(":8080", r)

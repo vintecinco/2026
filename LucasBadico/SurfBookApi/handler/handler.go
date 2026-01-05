@@ -14,5 +14,5 @@ func (h *Handler) Hello(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Ping(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Pong"))
+	w.Write([]byte("Pongg"))
 }

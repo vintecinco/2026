@@ -17,4 +17,6 @@ begin
   result.each do |row|
     puts "ID: #{row['id']} - Nome: #{row['name']} - Ano: #{row['year']} - Score "
   end
+ensure
+  conn.close if conn
 end

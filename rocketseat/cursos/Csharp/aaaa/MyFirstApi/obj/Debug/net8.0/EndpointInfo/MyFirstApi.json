@@ -5,7 +5,28 @@
     "version": "1.0"
   },
   "paths": {
-    "/WeatherForecast": {
+    "/api/user": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/weatherforecast": {
       "get": {
         "tags": [
           "WeatherForecast"

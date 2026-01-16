@@ -13,7 +13,7 @@ class InverseNumberStream extends Transform {
     }
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
 
     const buffers = []
 
@@ -27,11 +27,6 @@ const server = http.createServer((req, res) => {
 
     return res.end(fullStreamContent)
 
-
-
-    // return req
-    //     .pipe(new InverseNumberStream)
-    //     .pipe(res)
 }) 
 
 

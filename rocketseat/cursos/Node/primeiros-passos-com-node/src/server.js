@@ -1,4 +1,6 @@
 import http from 'node:http'
+import { json } from './middlewares/json.js'
+
 
 const users = []
 
@@ -6,9 +8,7 @@ const users = []
 const server = http.createServer(async (req, res) => {
     const { method, url } = req
 
-
-
-    console.log(req.body)
+    await json(req,res)
 
     if (method === 'GET' && url === '/users') {
         
